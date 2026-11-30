@@ -27,7 +27,7 @@
 | **bwt.com.tw**（百威旅遊） | TWD | ✅ 正常 | SSE JSON API，`httpx` 直接串流，不需瀏覽器 |
 | **liontravel.com**（雄獅旅遊） | TWD | ✅ 正常 | 搜尋 JSON API，`httpx` 直接 POST，不需 cookie 也不需瀏覽器 |
 | **eztravel.com.tw**（易遊網） | TWD | ✅ 正常 | Incapsula 保護，patchright **有頭**載入第一頁後其餘請求走 `page.request`，讀 `__NEXT_DATA__` |
-| **msccruisesusa.com**（MSC 地中海郵輪美國站） | USD | ✅ 正常 | 自家代理的 Algolia 搜尋 API，`httpx` 直接 POST，不需 cookie 也不需金鑰 |
+| **msccruisesusa.com**（MSC 地中海郵輪美國站） | USD | ✅ 正常（CI 未驗證） | Akamai 保護，patchright 開**真 Chrome 有頭**載入頁面後，在頁內 fetch 自家代理的 Algolia 搜尋 API |
 
 > 百威旅遊的郵輪團期最早在**三個月後**，所以在預設的一個月窗口下它常態回 0 筆。
 > 雄獅則是**一個月內的基隆／東京團期幾乎都「暫時額滿」**，額滿的不收，所以也常只有零星幾筆。
@@ -319,9 +319,8 @@ Next.js 網站，資料在 `<script id="__NEXT_DATA__">` 裡，是台灣站裡�
 ### MSC 美國站的存取方式
 
 網站是 Adobe AEM + React，結果頁的 HTML 只有骨架（航程卡片全是 skeleton），
-航次由前端打自家網域代理的 Algolia 搜尋 API 取得。實測（2026-10-20）
-**不需要 cookie 也不需要 Algolia 金鑰**（前端送的 `x-algolia-*` 標頭本來就是空字串，
-由代理自己補）：
+航次由前端打自家網域代理的 Algolia 搜尋 API 取得。**不需要 Algolia 金鑰**
+（前端送的 `x-algolia-*` 標頭本來就是空字串，由代理自己補）：
 
 ```
 POST https://www.msccruisesusa.com/api-search/1/indexes/*/queries
@@ -329,9 +328,26 @@ POST https://www.msccruisesusa.com/api-search/1/indexes/*/queries
                "hitsPerPage": 1000, "page": 0, "distinct": 0}]}
 ```
 
-前面有 **Akamai**：User-Agent 只送 `Mozilla/5.0` 會回 401，送完整的瀏覽器 UA 就過。
-401／403 會回報成 BlockedError。GitHub Actions 的資料中心 IP 過不過得了還沒實測，
-若第一次排程就被擋，比照 cruisedirect 走 `proxy_from_env` 的家用通道。
+前面有 **Akamai Bot Manager**。2026-10-20～11-23 用 `httpx` 帶完整瀏覽器 UA 直接 POST
+就過；**2026-11-24 起收緊**，`httpx` 不論 CI 或家用 IP 都 401，連 HTML 頁也 401。
+2026-11-30 本機（家用 IP）實測各種瀏覽器啟動方式：
+
+| 啟動方式 | 頁面 | 頁內查詢 |
+|---|---|---|
+| patchright 無頭（內建 Chromium 或真 Chrome） | 401 | 401 |
+| 內建 Chromium 有頭 | 200（標題空白） | 401（0/2） |
+| 真 Chrome 有頭、全新 profile、設了 viewport／locale | 200 | 1/2 |
+| **真 Chrome（`channel="chrome"`）有頭、持久 profile、`no_viewport`、不設 locale** | 200 | **200**（4/4，含全新 profile） |
+
+最後一列跟前一列差了三個變數，哪個才是關鍵沒拆開（第二次失敗前還從同一 IP 連打了十幾次）。
+所以現在的做法是：用暫存 profile 開真 Chrome 載入 Last Minute Deals 頁，
+等前端自己打的搜尋 API 回應（代表 Akamai 感測腳本跑完、cookie 發好了），
+再在**同一頁用 `fetch`** 送查詢。`page.request` 在通過的 session 裡沒測過，先不用。
+頁內查詢回 0（`Failed to fetch`）或 401／403 時在同一頁等 5 秒再試一次，
+仍失敗就回報 BlockedError，並把截圖與 HTML 存到 `debug/msc.*`。
+
+Linux 上一樣要 xvfb 跑有頭。GitHub Actions 的資料中心 IP 過不過得了**還沒實測**，
+workflow 先讓它跟 cruisedirect、易遊網一樣走家用路由器通道（`MSC_PROXY`）。
 
 **要查 `prod-en-us-cruises`，不能用 Last Minute Deals 頁面查的
 `prod-en-us-itinerary-deduplication-relevance`**：後者一條航線只給一筆
@@ -419,18 +435,19 @@ python -m venv .venv
 .venv\Scripts\activate            # Windows
 pip install -e ".[dev,browser]"
 patchright install chromium       # Expedia、易遊網 用
+# MSC 要真的 Google Chrome（內建 Chromium 過不了 Akamai）；沒裝的話 patchright install chrome
 # cruisedirect 用 SeleniumBase，會自動下載 uc_driver
-# cruisedirect、易遊網 都要有頭瀏覽器：Linux 另需 apt install xvfb
+# cruisedirect、易遊網、MSC 都要有頭瀏覽器：Linux 另需 apt install xvfb
 
 python -m cruise_deals                                   # 全部來源
-python -m cruise_deals --sources icruise,asiayo,bwt,lion,msc # 只跑免瀏覽器的來源（最快）
+python -m cruise_deals --sources icruise,asiayo,bwt,lion # 只跑免瀏覽器的來源（最快）
 python -m cruise_deals --dry-run                         # 不寫檔，只印表格
 python -m cruise_deals --sources expedia,eztravel --headed # 有頭模式觀察瀏覽器
 python -m cruise_deals --lookahead-days 60               # 改成看兩個月
 python -m cruise_deals --fx-rate 31.97                   # 指定匯率，不連網查
 ```
 
-`icruise`、`asiayo`、`bwt`、`lion`、`msc` 都是純 `httpx`，不需要 Chromium 也不需要 xvfb。
+`icruise`、`asiayo`、`bwt`、`lion` 都是純 `httpx`，不需要 Chromium 也不需要 xvfb。
 
 離開碼：**所有**來源都失敗時為 1，否則為 0（部分失敗仍算成功）。
 
@@ -473,7 +490,7 @@ src/cruise_deals/
 │   ├── bwt.py           # httpx + SSE JSON API
 │   ├── lion.py          # httpx + 搜尋 JSON API
 │   ├── eztravel.py      # patchright 有頭過 Incapsula + page.request 讀 __NEXT_DATA__
-│   └── msc.py           # httpx + MSC 美國站自家代理的 Algolia 搜尋 API
+│   └── msc.py           # patchright 真 Chrome 有頭過 Akamai + 頁內 fetch Algolia 搜尋 API
 ├── outputs/
 │   ├── tabular.py       # 合併邏輯、台幣換算、CSV／JSON、歷史快照
 │   └── page.py          # 自足的 GitHub Pages 表格網頁
@@ -534,7 +551,9 @@ scripts/
 - **易遊網的 Incapsula 對無頭瀏覽器出 hCaptcha**（2026-10-05 起），改 UA 也沒用；有頭時好時壞。
   被擋時日誌只會看到「Incapsula 挑戰頁」，要截圖才看得出是 hCaptcha。
 - **易遊網列表價是 3／4 人房的每人價**，要進商品頁取雙人房成人價才能跟其他來源比。
-- **MSC 的搜尋 API 會看 User-Agent**：`Mozilla/5.0` 回 401，完整的瀏覽器 UA 才過（Akamai）。
+- **MSC 的 Akamai 2026-11-24 起只放行真 Chrome 有頭**：`httpx`、無頭、patchright 內建 Chromium
+  都 401；查詢在頁面裡用 `fetch` 送。CI 整個 workflow 仍是綠的，
+  單一來源失敗只看得到「✕ msc」那一行，要看日誌才發現。
 - **MSC 的 Last Minute Deals 頁查的是「一條航線一筆」的 deduplication 索引**，
   價格是所有出發日的最低價；逐日比價要改查 `prod-en-us-cruises`。
 - **MSC 的長者／會員價放在 `discountedPricesBySpecificPax`**，`adultPrice` 才是一般價；

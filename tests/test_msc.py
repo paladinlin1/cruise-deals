@@ -20,7 +20,6 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-import httpx
 import pytest
 
 from cruise_deals import config
@@ -178,6 +177,7 @@ class TestQuery:
     assert request["distinct"] == 0
 
 
+
 def _result(hits: list[dict], nb_hits: int | None = None, nb_pages: int = 1) -> dict:
   return {
     "results": [
@@ -186,94 +186,154 @@ def _result(hits: list[dict], nb_hits: int | None = None, nb_pages: int = 1) -> 
   }
 
 
+def poster(handler):
+  """把 handler(body) -> (狀態碼, dict 或文字) 包成 msc.Poster（取代瀏覽器頁內 fetch）。"""
+
+  def post(body: dict) -> tuple[int, str]:
+    status, payload = handler(body)
+    return status, payload if isinstance(payload, str) else json.dumps(payload)
+
+  return post
+
+
+def fixed(status: int, payload) -> msc.Poster:
+  return poster(lambda body: (status, payload))
+
+
 class TestFetching:
   def test_follows_pagination(self, hits):
     pages: list[int] = []
 
-    def handler(request: httpx.Request) -> httpx.Response:
-      (body,) = json.loads(request.content)["requests"]
-      pages.append(body["page"])
-      return httpx.Response(200, json=_result([hits[body["page"]]], nb_hits=2, nb_pages=2))
+    def handler(body: dict):
+      (request,) = body["requests"]
+      pages.append(request["page"])
+      return 200, _result([hits[request["page"]]], nb_hits=2, nb_pages=2)
 
-    client = httpx.Client(transport=httpx.MockTransport(handler))
-    got = msc.fetch_hits(*WINDOW, client=client, delay_s=0)
+    got = msc.fetch_hits(*WINDOW, post=poster(handler), delay_s=0)
 
     assert pages == [0, 1]
     assert got == hits[:2]
 
-  def test_sends_a_browser_user_agent(self, hits):
-    # Akamai 對 "Mozilla/5.0" 這種短 UA 回 401
-    seen: list[str] = []
-
-    def handler(request: httpx.Request) -> httpx.Response:
-      seen.append(request.headers["User-Agent"])
-      return httpx.Response(200, json=_result(hits[:1]))
-
-    msc.fetch_hits(*WINDOW, client=httpx.Client(transport=httpx.MockTransport(handler)), delay_s=0)
-    assert seen == [config.USER_AGENT]
-
   def test_truncated_results_are_an_error(self, hits):
-    client = httpx.Client(
-      transport=httpx.MockTransport(lambda r: httpx.Response(200, json=_result(hits[:3], nb_hits=5)))
-    )
     with pytest.raises(ParseError, match="截斷"):
-      msc.fetch_hits(*WINDOW, client=client, delay_s=0)
+      msc.fetch_hits(*WINDOW, post=fixed(200, _result(hits[:3], nb_hits=5)), delay_s=0)
 
   def test_pagination_stops_at_the_page_cap(self, hits):
     calls = 0
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    def handler(body: dict):
       nonlocal calls
       calls += 1
-      return httpx.Response(200, json=_result(hits[:1], nb_hits=1, nb_pages=999))
+      return 200, _result(hits[:1], nb_hits=1, nb_pages=999)
 
-    msc.fetch_hits(*WINDOW, client=httpx.Client(transport=httpx.MockTransport(handler)), delay_s=0)
+    msc.fetch_hits(*WINDOW, post=poster(handler), delay_s=0)
     assert calls == msc.MAX_PAGES
 
   def test_empty_window_with_future_sailings_is_fine(self):
     filters: list[str] = []
 
-    def handler(request: httpx.Request) -> httpx.Response:
-      (body,) = json.loads(request.content)["requests"]
-      filters.append(body["filters"])
+    def handler(body: dict):
+      (request,) = body["requests"]
+      filters.append(request["filters"])
       # 窗口查詢 0 筆，不限日期的查詢還有 1766 筆
-      return httpx.Response(200, json=_result([], nb_hits=1766 if len(filters) == 2 else 0))
+      return 200, _result([], nb_hits=1766 if len(filters) == 2 else 0)
 
-    client = httpx.Client(transport=httpx.MockTransport(handler))
-    assert msc.fetch_hits(*WINDOW, client=client, delay_s=0) == []
+    assert msc.fetch_hits(*WINDOW, post=poster(handler), delay_s=0) == []
     assert "departureStartDateTimestamp" in filters[0]
     assert "departureStartDateTimestamp" not in filters[1]
 
   def test_no_future_sailings_at_all_is_a_site_change(self):
     # Algolia 對不存在的欄位是安靜地回 0 筆；亞洲區連未來航次都沒有就是欄位改名了
-    client = httpx.Client(
-      transport=httpx.MockTransport(lambda r: httpx.Response(200, json=_result([])))
-    )
     with pytest.raises(ParseError, match="改名"):
-      msc.fetch_hits(*WINDOW, client=client, delay_s=0)
+      msc.fetch_hits(*WINDOW, post=fixed(200, _result([])), delay_s=0)
 
   @pytest.mark.parametrize("status", [401, 403])
   def test_akamai_rejection_is_reported_as_blocked(self, status):
-    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(status)))
     with pytest.raises(BlockedError, match="Akamai"):
-      msc.fetch_hits(*WINDOW, client=client, delay_s=0)
+      msc.fetch_hits(*WINDOW, post=fixed(status, "<html>Unauthorized</html>"), delay_s=0)
+
+  def test_connection_failure_is_reported_as_blocked(self):
+    # 頁內 fetch 拋 TypeError: Failed to fetch 時，browser_poster 回狀態碼 0
+    with pytest.raises(BlockedError, match="Failed to fetch"):
+      msc.fetch_hits(
+        *WINDOW, post=fixed(msc.NETWORK_FAILURE, "TypeError: Failed to fetch"), delay_s=0
+      )
 
   def test_non_json_response_is_a_parse_error(self):
-    client = httpx.Client(
-      transport=httpx.MockTransport(lambda r: httpx.Response(200, text="<html>維護中</html>"))
-    )
     with pytest.raises(ParseError, match="JSON"):
-      msc.fetch_hits(*WINDOW, client=client, delay_s=0)
+      msc.fetch_hits(*WINDOW, post=fixed(200, "<html>維護中</html>"), delay_s=0)
 
   @pytest.mark.parametrize(
     "payload", [{}, {"results": []}, {"results": [{"hits": []}]}, ["not", "an", "object"]]
   )
   def test_unexpected_shape_is_a_parse_error(self, payload):
-    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=payload)))
     with pytest.raises(ParseError):
-      msc.fetch_hits(*WINDOW, client=client, delay_s=0)
+      msc.fetch_hits(*WINDOW, post=fixed(200, payload), delay_s=0)
 
-  def test_server_error_propagates(self):
-    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503)))
-    with pytest.raises(httpx.HTTPStatusError):
-      msc.fetch_hits(*WINDOW, client=client, delay_s=0)
+  def test_server_error_is_not_mistaken_for_a_block(self):
+    with pytest.raises(RuntimeError, match="503") as info:
+      msc.fetch_hits(*WINDOW, post=fixed(503, "Service Unavailable"), delay_s=0)
+    assert not isinstance(info.value, ParseError)
+
+
+class FakePage:
+  """只模擬 browser_poster 會用到的 evaluate／wait_for_timeout。"""
+
+  def __init__(self, *outcomes):
+    self.outcomes = list(outcomes)
+    self.evaluations: list = []
+    self.waited: list[int] = []
+
+  def evaluate(self, script: str, args):
+    self.evaluations.append(args)
+    outcome = self.outcomes.pop(0)
+    if isinstance(outcome, Exception):
+      raise outcome
+    return outcome
+
+  def wait_for_timeout(self, ms: int) -> None:
+    self.waited.append(ms)
+
+
+class TestBrowserPoster:
+  BODY = {"requests": [{"indexName": "x"}]}
+
+  def test_posts_the_body_to_the_search_api(self):
+    page = FakePage([200, "{}"])
+    assert msc.browser_poster(page)(self.BODY) == (200, "{}")
+    assert page.evaluations == [[config.MSC_SEARCH_URL, self.BODY]]
+    assert page.waited == []
+
+  @pytest.mark.parametrize("first", [[0, "TypeError: Failed to fetch"], [401, "<html>"]])
+  def test_retries_once_on_the_same_page(self, first):
+    # Akamai 感測腳本可能還沒跑完；等一下在同一頁再試，不重開瀏覽器
+    page = FakePage(first, [200, "{}"])
+    assert msc.browser_poster(page)(self.BODY) == (200, "{}")
+    assert page.waited == [msc.RETRY_WAIT_MS]
+
+  def test_gives_up_after_one_retry(self):
+    page = FakePage([401, "a"], [401, "b"])
+    assert msc.browser_poster(page)(self.BODY) == (401, "b")
+    assert len(page.evaluations) == 2
+
+  def test_page_reload_during_evaluate_counts_as_connection_failure(self):
+    page = FakePage(RuntimeError("Execution context was destroyed"), [200, "{}"])
+    assert msc.browser_poster(page)(self.BODY) == (200, "{}")
+
+  def test_server_error_is_not_retried(self):
+    page = FakePage([503, "x"])
+    assert msc.browser_poster(page)(self.BODY) == (503, "x")
+    assert page.waited == []
+
+
+class TestLaunch:
+  """2026-11-24 起 Akamai 收緊：只有真 Chrome、有頭、不覆寫 viewport 的啟動方式過得了。"""
+
+  def test_real_chrome_headed_without_viewport(self, monkeypatch):
+    monkeypatch.delenv("MSC_PROXY", raising=False)
+    assert msc.launch_options() == {"channel": "chrome", "headless": False, "no_viewport": True}
+
+  def test_socks5h_tunnel_is_passed_to_chrome_as_socks5(self, monkeypatch):
+    # workflow 寫的是 curl 慣用的 socks5h，Chrome 不認得會安靜地忽略整個代理設定
+    monkeypatch.setenv("MSC_PROXY", "socks5h://127.0.0.1:1080")
+    assert msc.launch_options()["proxy"] == {"server": "socks5://127.0.0.1:1080"}

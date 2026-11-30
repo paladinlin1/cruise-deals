@@ -49,12 +49,9 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import re
-import sys
 import time
 from collections.abc import Callable
-from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from decimal import Decimal
@@ -62,7 +59,13 @@ from typing import Any
 
 from .. import config, normalize
 from ..models import Deal, utcnow
-from .base import BlockedError, ParseError, keep_cheapest, proxy_from_env
+from .base import (
+  BlockedError,
+  ParseError,
+  keep_cheapest,
+  proxy_from_env,
+  virtual_display,
+)
 
 log = logging.getLogger(__name__)
 
@@ -424,20 +427,6 @@ def launch_options() -> dict[str, Any]:
   return options
 
 
-def needs_virtual_display() -> bool:
-  """Linux 上沒有顯示器（GitHub Actions）時要自己開 xvfb；已有 DISPLAY 就沿用。"""
-  return sys.platform.startswith("linux") and not os.environ.get("DISPLAY")
-
-
-def _virtual_display() -> AbstractContextManager[Any]:
-  if not needs_virtual_display():
-    return nullcontext()
-  # 延遲匯入：只有 Linux 無顯示器時才需要（需先 apt install xvfb）
-  from sbvirtualdisplay import Display
-
-  return Display(visible=False, size=(1400, 950))
-
-
 def scrape(
   start: date | None = None,
   lookahead_days: int = config.LOOKAHEAD_DAYS,
@@ -460,7 +449,7 @@ def scrape(
   if "proxy" in options:
     log.info("易遊網透過代理連線：%s", options["proxy"]["server"])
 
-  with _virtual_display(), sync_playwright() as playwright:
+  with virtual_display(), sync_playwright() as playwright:
     browser = playwright.chromium.launch(**options)
     try:
       page = browser.new_page(viewport={"width": 1400, "height": 950}, locale="zh-TW")

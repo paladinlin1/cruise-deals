@@ -92,7 +92,9 @@ def default_scrapers() -> dict[str, ScraperFn]:
   def run_msc(opts: argparse.Namespace) -> list[Deal]:
     from .scrapers import msc
 
-    return msc.scrape(lookahead_days=opts.lookahead_days)
+    return msc.scrape(
+      lookahead_days=opts.lookahead_days, headless=not opts.headed
+    )
 
   return {
     "icruise": run_icruise,

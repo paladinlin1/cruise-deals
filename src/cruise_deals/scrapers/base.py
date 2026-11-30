@@ -5,13 +5,15 @@ from __future__ import annotations
 import logging
 import os
 import re
+import sys
 import time
 import traceback
 from collections.abc import Callable
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, field
 
 from datetime import date, timedelta
-from typing import TypeVar
+from typing import Any, TypeVar
 
 from ..models import Deal
 
@@ -49,6 +51,21 @@ def proxy_from_env(var_name: str) -> str | None:
   if scheme == "socks5h":
     scheme = "socks5"
   return f"{scheme}://{match.group('host')}:{match.group('port')}"
+
+
+def needs_virtual_display() -> bool:
+  """Linux 上沒有顯示器（GitHub Actions）時要自己開 xvfb；已有 DISPLAY 就沿用。"""
+  return sys.platform.startswith("linux") and not os.environ.get("DISPLAY")
+
+
+def virtual_display(size: tuple[int, int] = (1400, 950)) -> AbstractContextManager[Any]:
+  """有頭瀏覽器要用的顯示器：Linux 無顯示器時開 xvfb，其他情況什麼都不做。"""
+  if not needs_virtual_display():
+    return nullcontext()
+  # 延遲匯入：只有 Linux 無顯示器時才需要（需先 apt install xvfb）
+  from sbvirtualdisplay import Display
+
+  return Display(visible=False, size=size)
 
 
 class ParseError(RuntimeError):

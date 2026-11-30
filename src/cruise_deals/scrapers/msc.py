@@ -6,9 +6,19 @@ Algolia 搜尋 API 取得：
   POST https://www.msccruisesusa.com/api-search/1/indexes/*/queries
   {"requests": [{"indexName": "prod-en-us-cruises", "filters": "…", …}]}
 
-實測（2026-10-20）**不需要 cookie 也不需要 Algolia 金鑰**（代理自己補，
-前端送的 x-algolia-* 標頭本來就是空字串），httpx 直接 POST 就有資料。
-但前面有 Akamai：User-Agent 只送 "Mozilla/5.0" 會回 401，要送完整的瀏覽器 UA。
+不需要 Algolia 金鑰（代理自己補，前端送的 x-algolia-* 標頭本來就是空字串），
+但前面有 Akamai Bot Manager：
+
+  - 2026-10-20～11-23：httpx 帶完整瀏覽器 UA 直接 POST 就有資料。
+  - **2026-11-24 起 Akamai 收緊**：httpx 不論 IP（CI 或家用）都 401，連 HTML 頁也 401。
+    2026-11-30 本機實測：patchright 無頭（內建 Chromium 或真 Chrome）頁面本身就 401；
+    內建 Chromium 有頭頁面 200（標題空白）但查詢 401；**真 Chrome（channel="chrome"）有頭、
+    持久 profile、no_viewport、不設 locale** 這個組合 4/4 過（含全新 profile），
+    但三個變數是一起換的，哪個才是關鍵沒拆開。
+    查詢在頁面裡用 fetch 送；`page.request` 在通過的 session 裡沒測過，不要隨便換。
+
+做法：開真 Chrome 載入 Last Minute Deals 頁，等前端自己打的搜尋 API 回應
+（代表 Akamai 的感測腳本跑完、cookie 發好了），再在同一頁用 fetch 送我們的查詢。
 
 `prod-en-us-cruises` 的每筆紀錄是「航次 × 艙等 × 票價方案」，一個航次約 18 筆：
 
@@ -34,19 +44,36 @@ Algolia 搜尋 API 取得：
 
 from __future__ import annotations
 
+import json
 import logging
+import tempfile
 import time
+from collections.abc import Callable
 from datetime import date, datetime, time as dt_time, timedelta, timezone
 from decimal import Decimal
 from typing import Any
 
-import httpx
-
 from .. import config, normalize
 from ..models import Deal, utcnow
-from .base import BlockedError, ParseError, keep_cheapest
+from .base import BlockedError, ParseError, keep_cheapest, proxy_from_env, virtual_display
 
 log = logging.getLogger(__name__)
+
+# 送一次查詢 body、回 (HTTP 狀態碼, 回應文字)。
+# 正式執行時是瀏覽器頁內 fetch（browser_poster），測試時換成假的。
+Poster = Callable[[dict[str, Any]], tuple[int, str]]
+
+# 載入這一頁讓 Akamai 發 cookie；頁面上的前端會自己打一次搜尋 API
+PAGE_URL = config.MSC_BASE + "/deals/last-minute-cruise-deals"
+
+# 等前端搜尋 API 回應的上限（Akamai 感測腳本要跑一下）
+PAGE_READY_TIMEOUT_MS = 45_000
+
+# 頁內 fetch 第一次失敗時，在同一頁等多久再試一次（不重開瀏覽器：每次重開都是新的可疑連線）
+RETRY_WAIT_MS = 5_000
+
+# 頁內 fetch 在連線層就失敗（TypeError: Failed to fetch、頁面重新載入中）時回的狀態碼
+NETWORK_FAILURE = 0
 
 SOURCE = "msc"
 
@@ -120,29 +147,21 @@ def extract_result(payload: Any) -> dict[str, Any]:
   return result
 
 
-def _headers() -> dict[str, str]:
-  return {
-    "User-Agent": config.USER_AGENT,
-    "Accept": "application/json",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Content-Type": "application/json",
-    "MSC-Locale": "en_US",
-    "Origin": config.MSC_BASE,
-    "Referer": config.MSC_BASE + "/deals/last-minute-cruise-deals",
-  }
-
-
-def _post(client: httpx.Client, body: dict[str, Any], page: int) -> dict[str, Any]:
-  """送一次查詢並取出結果；被擋、看不懂的回應都轉成對應的例外。"""
-  response = client.post(config.MSC_SEARCH_URL, json=body, headers=_headers())
-  if response.status_code in _BLOCKED_STATUS:
+def check_response(status: int, text: str, page: int) -> dict[str, Any]:
+  """檢查一次查詢的回應並取出結果；被擋、看不懂的回應都轉成對應的例外。"""
+  if status == NETWORK_FAILURE:
     raise BlockedError(
-      f"MSC 搜尋 API 回 {response.status_code}——被 Akamai 機器人防護擋下"
-      "（User-Agent 不像瀏覽器、或 IP 信譽不足）"
+      f"MSC 搜尋 API 連線失敗（{text[:100]}）——多半是被 Akamai 中途掛斷"
     )
-  response.raise_for_status()
+  if status in _BLOCKED_STATUS:
+    raise BlockedError(
+      f"MSC 搜尋 API 回 {status}——被 Akamai 機器人防護擋下"
+      "（瀏覽器指紋不像真人、或 IP 信譽不足）"
+    )
+  if status != 200:
+    raise RuntimeError(f"MSC 搜尋 API 第 {page + 1} 頁回 HTTP {status}——伺服器錯誤或維護中")
   try:
-    payload = response.json()
+    payload = json.loads(text)
   except ValueError as exc:
     raise ParseError(
       f"MSC 搜尋 API 第 {page + 1} 頁回應不是 JSON（{exc}）——可能被擋或正在維護"
@@ -153,9 +172,8 @@ def _post(client: httpx.Client, body: dict[str, Any], page: int) -> dict[str, An
 def fetch_hits(
   start: date,
   end: date,
-  client: httpx.Client | None = None,
+  post: Poster,
   delay_s: float = config.REQUEST_DELAY_S,
-  timeout_s: float = 60.0,
 ) -> list[dict[str, Any]]:
   """查出窗口內亞洲區的所有紀錄（翻完所有頁）。
 
@@ -163,37 +181,118 @@ def fetch_hits(
   代表篩選欄位被改名了（Algolia 對不存在的欄位是安靜地回 0 筆，不會報錯），
   要大聲失敗，而不是讓下游以為「今天真的沒船」。
   """
-  own_client = client is None
-  client = client or httpx.Client(timeout=timeout_s, follow_redirects=True)
+
+  def query(body: dict[str, Any], page: int) -> dict[str, Any]:
+    return check_response(*post(body), page)
 
   filters = search_filters(start, end)
   hits: list[dict[str, Any]] = []
-  try:
-    claimed = 0
-    for page in range(MAX_PAGES):
-      if page:
-        time.sleep(delay_s)  # 禮貌延遲
-      result = _post(client, search_body(filters, page), page)
-      hits.extend(result.get("hits") or [])
-      claimed = int(result.get("nbHits") or 0)
-      if page + 1 >= int(result.get("nbPages") or 1):
-        break
+  claimed = 0
+  for page in range(MAX_PAGES):
+    if page:
+      time.sleep(delay_s)  # 禮貌延遲
+    result = query(search_body(filters, page), page)
+    hits.extend(result.get("hits") or [])
+    claimed = int(result.get("nbHits") or 0)
+    if page + 1 >= int(result.get("nbPages") or 1):
+      break
 
-    if claimed > len(hits):
+  if claimed > len(hits):
+    raise ParseError(
+      f"MSC 搜尋 API 宣稱 {claimed} 筆，只拿到 {len(hits)} 筆——結果被截斷"
+    )
+
+  if not hits:
+    overall = query(search_body(search_filters(), 0, hits_per_page=0), 0)
+    if not int(overall.get("nbHits") or 0):
       raise ParseError(
-        f"MSC 搜尋 API 宣稱 {claimed} 筆，只拿到 {len(hits)} 筆——結果被截斷"
+        "MSC 亞洲區連一筆未來航次都查不到——篩選欄位可能已改名（Algolia 對不存在的欄位不報錯）"
       )
-
-    if not hits:
-      overall = _post(client, search_body(search_filters(), 0, hits_per_page=0), 0)
-      if not int(overall.get("nbHits") or 0):
-        raise ParseError(
-          "MSC 亞洲區連一筆未來航次都查不到——篩選欄位可能已改名（Algolia 對不存在的欄位不報錯）"
-        )
-  finally:
-    if own_client:
-      client.close()
   return hits
+
+
+# 在頁面裡送查詢：帶著 Akamai 發的 cookie、用真 Chrome 的 TLS。
+# 連線層的例外（Failed to fetch）在 JS 裡接住，回狀態碼 0，交給 check_response 判斷。
+_FETCH_JS = """async ([url, body]) => {
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'MSC-Locale': 'en_US'},
+      body: JSON.stringify(body),
+    });
+    return [r.status, await r.text()];
+  } catch (e) {
+    return [0, String(e)];
+  }
+}"""
+
+
+def _page_fetch(page: Any, body: dict[str, Any]) -> tuple[int, str]:
+  try:
+    status, text = page.evaluate(_FETCH_JS, [config.MSC_SEARCH_URL, body])
+  except Exception as exc:  # noqa: BLE001 - 頁面重新載入時 evaluate 會拋 Execution context destroyed
+    return NETWORK_FAILURE, f"{type(exc).__name__}: {exc}"
+  return int(status), str(text)
+
+
+def browser_poster(page: Any) -> Poster:
+  """把已通過 Akamai 的頁面包成 Poster。
+
+  被擋或連線失敗時在同一頁等一下再試一次：Akamai 感測腳本可能還在跑、
+  或剛好在重新載入頁面。只試一次，不重開瀏覽器。
+  """
+
+  def post(body: dict[str, Any]) -> tuple[int, str]:
+    status, text = _page_fetch(page, body)
+    if status == NETWORK_FAILURE or status in _BLOCKED_STATUS:
+      log.info("MSC 頁內查詢回 %d，%d 秒後在同一頁再試一次", status, RETRY_WAIT_MS // 1000)
+      page.wait_for_timeout(RETRY_WAIT_MS)
+      status, text = _page_fetch(page, body)
+    return status, text
+
+  return post
+
+
+def launch_options() -> dict[str, Any]:
+  """launch_persistent_context() 的參數（user_data_dir 另給）。
+
+  照 patchright 建議的寫法：真 Chrome、有頭、no_viewport，不覆寫 locale／viewport。
+  這個組合實測 4/4 過 Akamai；內建 Chromium 0/2、帶 viewport／locale 的真 Chrome 1/2
+  （哪個變數是關鍵沒拆開，改之前要重測）。
+  有設 MSC_PROXY 就整個瀏覽器走家用路由器的 SOCKS5 通道（比照 eztravel）。
+  """
+  options: dict[str, Any] = {"channel": "chrome", "headless": False, "no_viewport": True}
+  proxy = proxy_from_env("MSC_PROXY")
+  if proxy:
+    options["proxy"] = {"server": proxy}
+  return options
+
+
+def _open_page(page: Any) -> None:
+  """載入 Last Minute Deals 頁，等前端自己的搜尋 API 回應。頁面本身被擋就直接失敗。"""
+  from patchright.sync_api import TimeoutError as PlaywrightTimeout
+
+  try:
+    with page.expect_response(
+      lambda r: "/api-search/" in r.url, timeout=PAGE_READY_TIMEOUT_MS
+    ) as ready:
+      nav = page.goto(PAGE_URL, wait_until="domcontentloaded", timeout=60_000)
+      if nav is not None and nav.status in _BLOCKED_STATUS:
+        raise BlockedError(f"MSC 頁面本身回 {nav.status}——被 Akamai 機器人防護擋下")
+    log.info("MSC 前端搜尋 API 回 %d", ready.value.status)
+  except PlaywrightTimeout:
+    # 前端改版不再於載入時查詢也不一定是壞事，照樣試頁內查詢，由回應決定成敗
+    log.info("MSC 頁面 %d 秒內沒等到前端搜尋 API，照樣試頁內查詢", PAGE_READY_TIMEOUT_MS // 1000)
+
+
+def _save_debug(page: Any) -> None:
+  """失敗時留下現場（截圖與 HTML），CI 會把 debug/ 上傳成產物。"""
+  try:
+    config.DEBUG_DIR.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=str(config.DEBUG_DIR / "msc.png"))
+    (config.DEBUG_DIR / "msc.html").write_text(page.content(), encoding="utf-8")
+  except Exception as exc:  # noqa: BLE001 - 存除錯檔失敗不該蓋掉原本的錯誤
+    log.debug("儲存 MSC 除錯檔失敗：%s", exc)
 
 
 def _value(field: Any) -> str:
@@ -290,12 +389,44 @@ def parse_hits(hits: list[dict[str, Any]], start: date, end: date) -> list[Deal]
 def scrape(
   start: date | None = None,
   lookahead_days: int = config.LOOKAHEAD_DAYS,
+  headless: bool = True,
 ) -> list[Deal]:
-  """擷取 MSC 美國站上基隆／東京／橫濱出發、指定日期窗口內的航次（每航次留最便宜的艙等）。"""
+  """擷取 MSC 美國站上基隆／東京／橫濱出發、指定日期窗口內的航次（每航次留最便宜的艙等）。
+
+  headless 參數保留是為了與其他 scraper 介面一致，但無頭連頁面都會被 Akamai 擋，
+  故實際一律以 xvfb（Linux）或真實視窗（Windows）執行。
+  """
+  # 延遲匯入：沒裝瀏覽器套件時仍可只跑純 httpx 的來源
+  from patchright.sync_api import sync_playwright
+
   start = start or date.today()
   end = start + timedelta(days=lookahead_days)
 
-  hits = fetch_hits(start, end)
+  if headless:
+    log.info("MSC 無頭會被 Akamai 擋，改用有頭模式")
+  options = launch_options()
+  if "proxy" in options:
+    log.info("MSC 透過代理連線：%s", options["proxy"]["server"])
+
+  # 每次用全新的暫存 profile（實測全新 profile 也過得了）；
+  # Windows 上 Chrome 關掉後常還鎖著檔案，清不掉就算了
+  with (
+    tempfile.TemporaryDirectory(prefix="msc-profile-", ignore_cleanup_errors=True) as profile,
+    virtual_display(),
+    sync_playwright() as playwright,
+  ):
+    context = playwright.chromium.launch_persistent_context(user_data_dir=profile, **options)
+    try:
+      page = context.pages[0] if context.pages else context.new_page()
+      try:
+        _open_page(page)
+        hits = fetch_hits(start, end, browser_poster(page))
+      except Exception:
+        _save_debug(page)
+        raise
+    finally:
+      context.close()
+
   deals = keep_cheapest(parse_hits(hits, start, end))
 
   if not deals:

@@ -24,7 +24,7 @@ from pathlib import Path
 import pytest
 
 from cruise_deals import config
-from cruise_deals.scrapers import eztravel
+from cruise_deals.scrapers import base, eztravel
 from cruise_deals.scrapers.base import BlockedError, ParseError
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -609,22 +609,23 @@ class TestHeaded:
     monkeypatch.delenv("EZTRAVEL_PROXY", raising=False)
     assert eztravel.launch_options()["headless"] is False
 
+  # 判斷要不要開 xvfb 的函式已搬到 base（msc 也用），測試留在這裡
   def test_linux_without_display_needs_xvfb(self, monkeypatch):
     # GitHub Actions 的情況
-    monkeypatch.setattr(eztravel.sys, "platform", "linux")
+    monkeypatch.setattr(base.sys, "platform", "linux")
     monkeypatch.delenv("DISPLAY", raising=False)
-    assert eztravel.needs_virtual_display() is True
+    assert base.needs_virtual_display() is True
 
   def test_linux_with_display_uses_it(self, monkeypatch):
     # 已經包在 xvfb-run 裡或是桌面 Linux，不要再開一個
-    monkeypatch.setattr(eztravel.sys, "platform", "linux")
+    monkeypatch.setattr(base.sys, "platform", "linux")
     monkeypatch.setenv("DISPLAY", ":99")
-    assert eztravel.needs_virtual_display() is False
+    assert base.needs_virtual_display() is False
 
   def test_windows_opens_a_real_window(self, monkeypatch):
-    monkeypatch.setattr(eztravel.sys, "platform", "win32")
+    monkeypatch.setattr(base.sys, "platform", "win32")
     monkeypatch.delenv("DISPLAY", raising=False)
-    assert eztravel.needs_virtual_display() is False
+    assert base.needs_virtual_display() is False
 
 
 class TestUrls:
