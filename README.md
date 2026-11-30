@@ -27,7 +27,7 @@
 | **bwt.com.tw**（百威旅遊） | TWD | ✅ 正常 | SSE JSON API，`httpx` 直接串流，不需瀏覽器 |
 | **liontravel.com**（雄獅旅遊） | TWD | ✅ 正常 | 搜尋 JSON API，`httpx` 直接 POST，不需 cookie 也不需瀏覽器 |
 | **eztravel.com.tw**（易遊網） | TWD | ✅ 正常 | Incapsula 保護，patchright **有頭**載入第一頁後其餘請求走 `page.request`，讀 `__NEXT_DATA__` |
-| **msccruisesusa.com**（MSC 地中海郵輪美國站） | USD | ✅ 正常（CI 未驗證） | Akamai 保護，patchright 開**真 Chrome 有頭**載入頁面後，在頁內 fetch 自家代理的 Algolia 搜尋 API |
+| **msccruisesusa.com**（MSC 地中海郵輪美國站） | USD | ✅ 正常 | Akamai 保護，patchright 開**真 Chrome 有頭**載入頁面後，在頁內 fetch 自家代理的 Algolia 搜尋 API |
 
 > 百威旅遊的郵輪團期最早在**三個月後**，所以在預設的一個月窗口下它常態回 0 筆。
 > 雄獅則是**一個月內的基隆／東京團期幾乎都「暫時額滿」**，額滿的不收，所以也常只有零星幾筆。
@@ -346,8 +346,9 @@ POST https://www.msccruisesusa.com/api-search/1/indexes/*/queries
 頁內查詢回 0（`Failed to fetch`）或 401／403 時在同一頁等 5 秒再試一次，
 仍失敗就回報 BlockedError，並把截圖與 HTML 存到 `debug/msc.*`。
 
-Linux 上一樣要 xvfb 跑有頭。GitHub Actions 的資料中心 IP 過不過得了**還沒實測**，
-workflow 先讓它跟 cruisedirect、易遊網一樣走家用路由器通道（`MSC_PROXY`）。
+Linux 上一樣要 xvfb 跑有頭。GitHub Actions 上實測（2026-11-30）：ubuntu-latest 已內建
+Google Chrome，走家用路由器通道（`MSC_PROXY`）時 xvfb + 真 Chrome 有頭可過，5 筆／17 秒。
+資料中心 IP 直連過不過得了**沒測**，所以 workflow 跟 cruisedirect、易遊網一樣走通道。
 
 **要查 `prod-en-us-cruises`，不能用 Last Minute Deals 頁面查的
 `prod-en-us-itinerary-deduplication-relevance`**：後者一條航線只給一筆
