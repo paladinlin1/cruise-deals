@@ -1,74 +1,74 @@
 {
-  "generated_at": "2026-12-12T10:53:43.904441+00:00",
+  "generated_at": "2026-12-13T08:59:26.468365+00:00",
   "run_report": {
-    "generated_at": "2026-12-12T10:53:43.904441+00:00",
+    "generated_at": "2026-12-13T08:59:26.468365+00:00",
     "sources": [
       {
         "source": "icruise",
         "ok": true,
         "count": 7,
-        "duration_s": 21.63,
+        "duration_s": 32.38,
         "error": null
       },
       {
         "source": "expedia",
         "ok": true,
         "count": 5,
-        "duration_s": 8.89,
+        "duration_s": 7.67,
         "error": null
       },
       {
         "source": "cruisedirect",
         "ok": true,
         "count": 5,
-        "duration_s": 57.74,
+        "duration_s": 56.2,
         "error": null
       },
       {
         "source": "asiayo",
         "ok": true,
-        "count": 14,
-        "duration_s": 33.09,
+        "count": 13,
+        "duration_s": 34.87,
         "error": null
       },
       {
         "source": "bwt",
         "ok": true,
         "count": 2,
-        "duration_s": 1.29,
+        "duration_s": 1.25,
         "error": null
       },
       {
         "source": "lion",
         "ok": false,
         "count": 0,
-        "duration_s": 0.31,
+        "duration_s": 0.34,
         "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://travel.liontravel.com/search/grouplistinfojson'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
       },
       {
         "source": "eztravel",
         "ok": true,
         "count": 11,
-        "duration_s": 43.15,
+        "duration_s": 43.52,
         "error": null
       },
       {
         "source": "msc",
         "ok": true,
         "count": 4,
-        "duration_s": 14.23,
+        "duration_s": 13.55,
         "error": null
       }
     ],
     "warnings": []
   },
   "fx": {
-    "usd_twd": "33.07321",
-    "as_of": "2026-12-12",
+    "usd_twd": "33.072938",
+    "as_of": "2026-12-13",
     "source": "open.er-api.com",
     "stale": false
   },
-  "count": 17,
+  "count": 16,
   "deals": [
     {
       "source": "lion",
@@ -90,9 +90,9 @@
       "stale_since": "2026-12-03",
       "other_sources": {
         "asiayo": {
-          "price": "7400",
+          "price": "9100",
           "currency": "TWD",
-          "price_twd": "7400"
+          "price_twd": "9100"
         }
       },
       "price_twd": "6200",
@@ -120,37 +120,13 @@
       "currency": "USD",
       "price_note": "每人最低價（Suite）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14196884",
-      "scraped_at": "2026-12-12T10:51:05.204648+00:00",
+      "scraped_at": "2026-12-13T08:56:49.068914+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": "47162",
-      "fx_rate": "33.07321",
+      "fx_rate": "33.072938",
       "ship_name_raw": "",
       "days": 5
-    },
-    {
-      "source": "asiayo",
-      "sail_date": "2026-12-18",
-      "depart_port": "Keelung",
-      "depart_port_raw": "基隆",
-      "arrive_port": "基隆港",
-      "ports_of_call": [
-        "基隆港"
-      ],
-      "ship_name": "Star Voyager",
-      "cruise_line": "Star Cruises",
-      "nights": 2,
-      "price": "9400",
-      "currency": "TWD",
-      "price_note": "行程總價（每人，2 人一室起）",
-      "detail_url": "https://asiayo.com/zh-tw/cruise/item/54113/?activityStartDate=2026-12-18",
-      "scraped_at": "2026-12-12T10:52:15.458044+00:00",
-      "stale_since": null,
-      "other_sources": {},
-      "price_twd": "9400",
-      "fx_rate": null,
-      "ship_name_raw": "探索星號",
-      "days": 3
     },
     {
       "source": "asiayo",
@@ -172,7 +148,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/133458/?activityStartDate=2026-12-20",
-      "scraped_at": "2026-12-12T10:52:15.458044+00:00",
+      "scraped_at": "2026-12-13T08:57:56.157901+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": "15500",
@@ -200,13 +176,13 @@
       "currency": "USD",
       "price_note": "每人最低價（Yacht Club Suite）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14196883",
-      "scraped_at": "2026-12-12T10:51:05.204648+00:00",
+      "scraped_at": "2026-12-13T08:56:49.068914+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
           "price": "2036.29",
           "currency": "USD",
-          "price_twd": "67347"
+          "price_twd": "67346"
         },
         "cruisedirect": {
           "price": "2036",
@@ -216,11 +192,11 @@
         "msc": {
           "price": "2044",
           "currency": "USD",
-          "price_twd": "67602"
+          "price_twd": "67601"
         }
       },
       "price_twd": "67337",
-      "fx_rate": "33.07321",
+      "fx_rate": "33.072938",
       "ship_name_raw": "",
       "days": 5
     },
@@ -279,7 +255,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/142293/?activityStartDate=2026-12-27",
-      "scraped_at": "2026-12-12T10:52:19.218745+00:00",
+      "scraped_at": "2026-12-13T08:57:58.137746+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -313,7 +289,7 @@
       "currency": "USD",
       "price_note": "每人最低價（Interior）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14196880",
-      "scraped_at": "2026-12-12T10:51:05.204648+00:00",
+      "scraped_at": "2026-12-13T08:56:49.068914+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
@@ -324,7 +300,7 @@
         "cruisedirect": {
           "price": "486",
           "currency": "USD",
-          "price_twd": "16074"
+          "price_twd": "16073"
         },
         "eztravel": {
           "price": "25900",
@@ -337,8 +313,8 @@
           "price_twd": "16338"
         }
       },
-      "price_twd": "16074",
-      "fx_rate": "33.07321",
+      "price_twd": "16073",
+      "fx_rate": "33.072938",
       "ship_name_raw": "",
       "days": 5
     },
@@ -397,13 +373,13 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/45840/?activityStartDate=2027-01-01",
-      "scraped_at": "2026-12-12T10:52:21.096935+00:00",
+      "scraped_at": "2026-12-13T08:58:00.059939+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
           "price": "1830",
           "currency": "USD",
-          "price_twd": "60524"
+          "price_twd": "60523"
         },
         "eztravel": {
           "price": "25900",
@@ -435,7 +411,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/54114/?activityStartDate=2027-01-03",
-      "scraped_at": "2026-12-12T10:52:21.096935+00:00",
+      "scraped_at": "2026-12-13T08:58:02.113969+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -467,7 +443,7 @@
       "currency": "TWD",
       "price_note": "團費（每人，2 人一室）",
       "detail_url": "https://www.bwt.com.tw/Tour/KLM05270105A",
-      "scraped_at": "2026-12-12T10:52:46.214295+00:00",
+      "scraped_at": "2026-12-13T08:58:29.066273+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
@@ -486,9 +462,9 @@
           "price_twd": "16404"
         },
         "asiayo": {
-          "price": "23400",
+          "price": "29400",
           "currency": "TWD",
-          "price_twd": "23400"
+          "price_twd": "29400"
         },
         "eztravel": {
           "price": "23900",
@@ -524,7 +500,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/51224/?activityStartDate=2027-01-06",
-      "scraped_at": "2026-12-12T10:52:23.034279+00:00",
+      "scraped_at": "2026-12-13T08:58:02.113969+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -556,7 +532,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/51223/?activityStartDate=2027-01-08",
-      "scraped_at": "2026-12-12T10:52:23.034279+00:00",
+      "scraped_at": "2026-12-13T08:58:04.128695+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -588,13 +564,13 @@
       "currency": "TWD",
       "price_note": "團費（每人，2 人一室）",
       "detail_url": "https://www.bwt.com.tw/Tour/KLM05270109A",
-      "scraped_at": "2026-12-12T10:52:46.214295+00:00",
+      "scraped_at": "2026-12-13T08:58:29.066273+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
           "price": "486",
           "currency": "USD",
-          "price_twd": "16074"
+          "price_twd": "16073"
         },
         "expedia": {
           "price": "486.29",
@@ -604,7 +580,7 @@
         "cruisedirect": {
           "price": "486",
           "currency": "USD",
-          "price_twd": "16074"
+          "price_twd": "16073"
         },
         "asiayo": {
           "price": "23400",
@@ -646,7 +622,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/142289/?activityStartDate=2027-01-10",
-      "scraped_at": "2026-12-12T10:52:23.034279+00:00",
+      "scraped_at": "2026-12-13T08:58:04.128695+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -681,23 +657,23 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/144101/?activityStartDate=2027-01-11",
-      "scraped_at": "2026-12-12T10:52:44.924885+00:00",
+      "scraped_at": "2026-12-13T08:58:21.066851+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
           "price": "1087",
           "currency": "USD",
-          "price_twd": "35951"
+          "price_twd": "35950"
         },
         "expedia": {
           "price": "1087.0",
           "currency": "USD",
-          "price_twd": "35951"
+          "price_twd": "35950"
         },
         "cruisedirect": {
           "price": "1087",
           "currency": "USD",
-          "price_twd": "35951"
+          "price_twd": "35950"
         }
       },
       "price_twd": "20644",
