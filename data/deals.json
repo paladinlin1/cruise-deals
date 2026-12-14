@@ -1,74 +1,74 @@
 {
-  "generated_at": "2026-12-13T08:59:26.468365+00:00",
+  "generated_at": "2026-12-14T09:18:21.349329+00:00",
   "run_report": {
-    "generated_at": "2026-12-13T08:59:26.468365+00:00",
+    "generated_at": "2026-12-14T09:18:21.349329+00:00",
     "sources": [
       {
         "source": "icruise",
         "ok": true,
-        "count": 7,
-        "duration_s": 32.38,
+        "count": 9,
+        "duration_s": 21.68,
         "error": null
       },
       {
         "source": "expedia",
         "ok": true,
-        "count": 5,
-        "duration_s": 7.67,
+        "count": 7,
+        "duration_s": 8.4,
         "error": null
       },
       {
         "source": "cruisedirect",
         "ok": true,
-        "count": 5,
-        "duration_s": 56.2,
+        "count": 7,
+        "duration_s": 50.28,
         "error": null
       },
       {
         "source": "asiayo",
         "ok": true,
-        "count": 13,
-        "duration_s": 34.87,
+        "count": 15,
+        "duration_s": 35.77,
         "error": null
       },
       {
         "source": "bwt",
         "ok": true,
         "count": 2,
-        "duration_s": 1.25,
+        "duration_s": 1.55,
         "error": null
       },
       {
         "source": "lion",
         "ok": false,
         "count": 0,
-        "duration_s": 0.34,
+        "duration_s": 0.37,
         "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://travel.liontravel.com/search/grouplistinfojson'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
       },
       {
         "source": "eztravel",
         "ok": true,
-        "count": 11,
-        "duration_s": 43.52,
+        "count": 10,
+        "duration_s": 41.63,
         "error": null
       },
       {
         "source": "msc",
         "ok": true,
-        "count": 4,
-        "duration_s": 13.55,
+        "count": 6,
+        "duration_s": 15.92,
         "error": null
       }
     ],
     "warnings": []
   },
   "fx": {
-    "usd_twd": "33.072938",
-    "as_of": "2026-12-13",
+    "usd_twd": "33.062467",
+    "as_of": "2026-12-14",
     "source": "open.er-api.com",
     "stale": false
   },
-  "count": 16,
+  "count": 20,
   "deals": [
     {
       "source": "lion",
@@ -120,19 +120,43 @@
       "currency": "USD",
       "price_note": "每人最低價（Suite）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14196884",
-      "scraped_at": "2026-12-13T08:56:49.068914+00:00",
+      "scraped_at": "2026-12-14T09:15:47.406525+00:00",
       "stale_since": null,
       "other_sources": {},
-      "price_twd": "47162",
-      "fx_rate": "33.072938",
+      "price_twd": "47147",
+      "fx_rate": "33.062467",
       "ship_name_raw": "",
       "days": 5
     },
     {
       "source": "asiayo",
+      "sail_date": "2026-12-18",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 2,
+      "price": "6200",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/54113/?activityStartDate=2026-12-18",
+      "scraped_at": "2026-12-14T09:16:47.707932+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": "6200",
+      "fx_rate": null,
+      "ship_name_raw": "探索星號",
+      "days": 3
+    },
+    {
+      "source": "asiayo",
       "sail_date": "2026-12-20",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆",
+      "depart_port_raw": "台北（基隆）",
       "arrive_port": "基隆港",
       "ports_of_call": [
         "基隆港",
@@ -144,14 +168,14 @@
       "ship_name": "Star Voyager",
       "cruise_line": "Star Cruises",
       "nights": 5,
-      "price": "15500",
+      "price": "18600",
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/133458/?activityStartDate=2026-12-20",
-      "scraped_at": "2026-12-13T08:57:56.157901+00:00",
+      "scraped_at": "2026-12-14T09:16:49.913456+00:00",
       "stale_since": null,
       "other_sources": {},
-      "price_twd": "15500",
+      "price_twd": "18600",
       "fx_rate": null,
       "ship_name_raw": "探索星號",
       "days": 6
@@ -172,31 +196,31 @@
       "ship_name": "MSC Bellissima",
       "cruise_line": "MSC Cruises",
       "nights": 4,
-      "price": "2036",
+      "price": "586",
       "currency": "USD",
       "price_note": "每人最低價（Yacht Club Suite）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14196883",
-      "scraped_at": "2026-12-13T08:56:49.068914+00:00",
+      "scraped_at": "2026-12-14T09:15:47.406525+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
-          "price": "2036.29",
+          "price": "586.29",
           "currency": "USD",
-          "price_twd": "67346"
+          "price_twd": "19384"
         },
         "cruisedirect": {
-          "price": "2036",
+          "price": "586",
           "currency": "USD",
-          "price_twd": "67337"
+          "price_twd": "19375"
         },
         "msc": {
-          "price": "2044",
+          "price": "594",
           "currency": "USD",
-          "price_twd": "67601"
+          "price_twd": "19639"
         }
       },
-      "price_twd": "67337",
-      "fx_rate": "33.072938",
+      "price_twd": "19375",
+      "fx_rate": "33.062467",
       "ship_name_raw": "",
       "days": 5
     },
@@ -239,7 +263,7 @@
       "source": "asiayo",
       "sail_date": "2026-12-27",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆",
+      "depart_port_raw": "台北（基隆）",
       "arrive_port": "基隆港",
       "ports_of_call": [
         "基隆港",
@@ -255,7 +279,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/142293/?activityStartDate=2026-12-27",
-      "scraped_at": "2026-12-13T08:57:58.137746+00:00",
+      "scraped_at": "2026-12-14T09:16:51.936075+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -289,32 +313,27 @@
       "currency": "USD",
       "price_note": "每人最低價（Interior）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14196880",
-      "scraped_at": "2026-12-13T08:56:49.068914+00:00",
+      "scraped_at": "2026-12-14T09:15:47.406525+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
           "price": "486.29",
           "currency": "USD",
-          "price_twd": "16083"
+          "price_twd": "16078"
         },
         "cruisedirect": {
           "price": "486",
           "currency": "USD",
-          "price_twd": "16073"
-        },
-        "eztravel": {
-          "price": "25900",
-          "currency": "TWD",
-          "price_twd": "25900"
+          "price_twd": "16068"
         },
         "msc": {
           "price": "494",
           "currency": "USD",
-          "price_twd": "16338"
+          "price_twd": "16333"
         }
       },
-      "price_twd": "16073",
-      "fx_rate": "33.072938",
+      "price_twd": "16068",
+      "fx_rate": "33.062467",
       "ship_name_raw": "",
       "days": 5
     },
@@ -357,7 +376,7 @@
       "source": "asiayo",
       "sail_date": "2027-01-01",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆",
+      "depart_port_raw": "台北（基隆）",
       "arrive_port": "基隆",
       "ports_of_call": [
         "基隆",
@@ -373,18 +392,13 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/45840/?activityStartDate=2027-01-01",
-      "scraped_at": "2026-12-13T08:58:00.059939+00:00",
+      "scraped_at": "2026-12-14T09:16:53.979205+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
           "price": "1830",
           "currency": "USD",
-          "price_twd": "60523"
-        },
-        "eztravel": {
-          "price": "25900",
-          "currency": "TWD",
-          "price_twd": "25900"
+          "price_twd": "60504"
         }
       },
       "price_twd": "23400",
@@ -396,7 +410,7 @@
       "source": "asiayo",
       "sail_date": "2027-01-03",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆",
+      "depart_port_raw": "台北（基隆）",
       "arrive_port": "基隆港",
       "ports_of_call": [
         "基隆港",
@@ -411,7 +425,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/54114/?activityStartDate=2027-01-03",
-      "scraped_at": "2026-12-13T08:58:02.113969+00:00",
+      "scraped_at": "2026-12-14T09:16:55.969070+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -443,23 +457,23 @@
       "currency": "TWD",
       "price_note": "團費（每人，2 人一室）",
       "detail_url": "https://www.bwt.com.tw/Tour/KLM05270105A",
-      "scraped_at": "2026-12-13T08:58:29.066273+00:00",
+      "scraped_at": "2026-12-14T09:17:23.420306+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
           "price": "496",
           "currency": "USD",
-          "price_twd": "16404"
+          "price_twd": "16399"
         },
         "expedia": {
           "price": "496.29",
           "currency": "USD",
-          "price_twd": "16414"
+          "price_twd": "16409"
         },
         "cruisedirect": {
           "price": "496",
           "currency": "USD",
-          "price_twd": "16404"
+          "price_twd": "16399"
         },
         "asiayo": {
           "price": "29400",
@@ -474,7 +488,7 @@
         "msc": {
           "price": "504",
           "currency": "USD",
-          "price_twd": "16669"
+          "price_twd": "16663"
         }
       },
       "price_twd": "11900",
@@ -486,7 +500,7 @@
       "source": "asiayo",
       "sail_date": "2027-01-06",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆",
+      "depart_port_raw": "台北（基隆）",
       "arrive_port": "基隆港",
       "ports_of_call": [
         "基隆港",
@@ -500,7 +514,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/51224/?activityStartDate=2027-01-06",
-      "scraped_at": "2026-12-13T08:58:02.113969+00:00",
+      "scraped_at": "2026-12-14T09:16:55.969070+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -518,7 +532,7 @@
       "source": "asiayo",
       "sail_date": "2027-01-08",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆",
+      "depart_port_raw": "台北（基隆）",
       "arrive_port": "基隆港",
       "ports_of_call": [
         "基隆港",
@@ -532,7 +546,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/51223/?activityStartDate=2027-01-08",
-      "scraped_at": "2026-12-13T08:58:04.128695+00:00",
+      "scraped_at": "2026-12-14T09:16:57.961455+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -564,23 +578,23 @@
       "currency": "TWD",
       "price_note": "團費（每人，2 人一室）",
       "detail_url": "https://www.bwt.com.tw/Tour/KLM05270109A",
-      "scraped_at": "2026-12-13T08:58:29.066273+00:00",
+      "scraped_at": "2026-12-14T09:17:23.420306+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
           "price": "486",
           "currency": "USD",
-          "price_twd": "16073"
+          "price_twd": "16068"
         },
         "expedia": {
           "price": "486.29",
           "currency": "USD",
-          "price_twd": "16083"
+          "price_twd": "16078"
         },
         "cruisedirect": {
           "price": "486",
           "currency": "USD",
-          "price_twd": "16073"
+          "price_twd": "16068"
         },
         "asiayo": {
           "price": "23400",
@@ -595,7 +609,7 @@
         "msc": {
           "price": "494",
           "currency": "USD",
-          "price_twd": "16338"
+          "price_twd": "16333"
         }
       },
       "price_twd": "11900",
@@ -607,7 +621,7 @@
       "source": "asiayo",
       "sail_date": "2027-01-10",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆",
+      "depart_port_raw": "台北（基隆）",
       "arrive_port": "基隆港",
       "ports_of_call": [
         "基隆港",
@@ -622,7 +636,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/142289/?activityStartDate=2027-01-10",
-      "scraped_at": "2026-12-13T08:58:04.128695+00:00",
+      "scraped_at": "2026-12-14T09:16:57.961455+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -657,29 +671,151 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/144101/?activityStartDate=2027-01-11",
-      "scraped_at": "2026-12-13T08:58:21.066851+00:00",
+      "scraped_at": "2026-12-14T09:17:15.806719+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
           "price": "1087",
           "currency": "USD",
-          "price_twd": "35950"
+          "price_twd": "35939"
         },
         "expedia": {
           "price": "1087.0",
           "currency": "USD",
-          "price_twd": "35950"
+          "price_twd": "35939"
         },
         "cruisedirect": {
           "price": "1087",
           "currency": "USD",
-          "price_twd": "35950"
+          "price_twd": "35939"
         }
       },
       "price_twd": "20644",
       "fx_rate": null,
       "ship_name_raw": "Spectrum Of The Seas 海洋光譜號",
       "days": 9
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-13",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港",
+        "沖繩・那霸",
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 2,
+      "price": "6200",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/51224/?activityStartDate=2027-01-13",
+      "scraped_at": "2026-12-14T09:17:01.942366+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "eztravel": {
+          "price": "6200",
+          "currency": "TWD",
+          "price_twd": "6200"
+        }
+      },
+      "price_twd": "6200",
+      "fx_rate": null,
+      "ship_name_raw": "探索星號",
+      "days": 3
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-13",
+      "depart_port": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
+      "arrive_port": "Tokyo",
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Tokyo"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 4,
+      "price": "367",
+      "currency": "USD",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14334967",
+      "scraped_at": "2026-12-14T09:15:47.406525+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "367.0",
+          "currency": "USD",
+          "price_twd": "12134"
+        },
+        "cruisedirect": {
+          "price": "367",
+          "currency": "USD",
+          "price_twd": "12134"
+        },
+        "asiayo": {
+          "price": "13175",
+          "currency": "TWD",
+          "price_twd": "13175"
+        },
+        "msc": {
+          "price": "397",
+          "currency": "USD",
+          "price_twd": "13126"
+        }
+      },
+      "price_twd": "12134",
+      "fx_rate": "33.062467",
+      "ship_name_raw": "",
+      "days": 5
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-13",
+      "depart_port": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
+      "arrive_port": "Shanghai",
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Tokyo",
+        "Shanghai"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 7,
+      "price": "460",
+      "currency": "USD",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14265725",
+      "scraped_at": "2026-12-14T09:15:47.406525+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "460.0",
+          "currency": "USD",
+          "price_twd": "15209"
+        },
+        "cruisedirect": {
+          "price": "460",
+          "currency": "USD",
+          "price_twd": "15209"
+        },
+        "msc": {
+          "price": "490",
+          "currency": "USD",
+          "price_twd": "16201"
+        }
+      },
+      "price_twd": "15209",
+      "fx_rate": "33.062467",
+      "ship_name_raw": "",
+      "days": 8
     }
   ]
 }
