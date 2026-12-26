@@ -1,0 +1,889 @@
+{
+  "generated_at": "2026-12-26T00:48:02.500139+00:00",
+  "run_report": {
+    "generated_at": "2026-12-26T00:48:02.500139+00:00",
+    "sources": [
+      {
+        "source": "icruise",
+        "ok": true,
+        "count": 11,
+        "duration_s": 15.78,
+        "error": null
+      },
+      {
+        "source": "expedia",
+        "ok": true,
+        "count": 8,
+        "duration_s": 21.05,
+        "error": null
+      },
+      {
+        "source": "cruisedirect",
+        "ok": false,
+        "count": 0,
+        "duration_s": 91.01,
+        "error": "ParseError: Keelung: 頁面裡找不到 article.node--type-sailing（頁面宣稱 未知 筆）——cruisedirect 版面可能已改版（現場已存到 /home/runner/work/cruise-deals/cruise-deals/debug/cruisedirect_Keelung.html）；Tokyo: 頁面裡找不到 article.node--type-sailing（頁面宣稱 未知 筆）——cruisedirect 版面可能已改版（現場已存到 /home/runner/work/cruise-deals/cruise-deals/debug/cruisedirect_Tokyo.html）；Yokohama: 頁面裡找不到 article.node--type-sailing（頁面宣稱 未知 筆）——cruisedirect 版面可能已改版（現場已存到 /home/runner/work/cruise-deals/cruise-deals/debug/cruisedirect_Yokohama.html）"
+      },
+      {
+        "source": "asiayo",
+        "ok": true,
+        "count": 17,
+        "duration_s": 36.13,
+        "error": null
+      },
+      {
+        "source": "bwt",
+        "ok": true,
+        "count": 0,
+        "duration_s": 1.38,
+        "error": null
+      },
+      {
+        "source": "lion",
+        "ok": false,
+        "count": 0,
+        "duration_s": 0.3,
+        "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://travel.liontravel.com/search/grouplistinfojson'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      },
+      {
+        "source": "eztravel",
+        "ok": true,
+        "count": 8,
+        "duration_s": 36.82,
+        "error": null
+      },
+      {
+        "source": "msc",
+        "ok": true,
+        "count": 6,
+        "duration_s": 13.69,
+        "error": null
+      }
+    ],
+    "warnings": [
+      "這些船名沒有英文對照，無法跨來源比價：海洋櫻花號"
+    ]
+  },
+  "fx": {
+    "usd_twd": "33.031364",
+    "as_of": "2026-12-26",
+    "source": "open.er-api.com",
+    "stale": false
+  },
+  "count": 24,
+  "deals": [
+    {
+      "source": "icruise",
+      "sail_date": "2026-12-28",
+      "depart_port": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
+      "arrive_port": "Keelung",
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Naha",
+        "Ishigaki",
+        "Keelung (Taipei)"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 4,
+      "price": "526",
+      "currency": "USD",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14196880",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "526.29",
+          "currency": "USD",
+          "price_twd": "17384"
+        },
+        "msc": {
+          "price": "534",
+          "currency": "USD",
+          "price_twd": "17639"
+        }
+      },
+      "price_twd": "17374",
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 5
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2026-12-31",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港",
+        "那霸",
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 3,
+      "price": "19600",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/142295/?activityStartDate=2026-12-31",
+      "scraped_at": "2026-12-26T00:46:37.888222+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": "19600",
+      "fx_rate": null,
+      "ship_name_raw": "Star Navigater",
+      "days": 4
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-01",
+      "depart_port": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
+      "arrive_port": "Keelung",
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Naha",
+        "Ishigaki",
+        "Keelung (Taipei)"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 4,
+      "price": "1830",
+      "currency": "USD",
+      "price_note": "每人最低價（Suite）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14196885",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": "60447",
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 5
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-03",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港",
+        "沖繩・那霸",
+        "石垣島",
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 3,
+      "price": "11200",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/54114/?activityStartDate=2027-01-03",
+      "scraped_at": "2026-12-26T00:46:37.888222+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": "11200",
+      "fx_rate": null,
+      "ship_name_raw": "Star Navigater",
+      "days": 4
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-05",
+      "depart_port": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
+      "arrive_port": "Keelung",
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Naha",
+        "Ishigaki",
+        "Keelung (Taipei)"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 4,
+      "price": "447",
+      "currency": "USD",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14251810",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "447.29",
+          "currency": "USD",
+          "price_twd": "14775"
+        },
+        "msc": {
+          "price": "455",
+          "currency": "USD",
+          "price_twd": "15029"
+        }
+      },
+      "price_twd": "14765",
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 5
+    },
+    {
+      "source": "eztravel",
+      "sail_date": "2027-01-06",
+      "depart_port": "Keelung",
+      "depart_port_raw": "基隆港出發",
+      "arrive_port": "Keelung",
+      "ports_of_call": [
+        "那霸"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 2,
+      "price": "6200",
+      "currency": "TWD",
+      "price_note": "雙人房成人（每人）",
+      "detail_url": "https://vacation.eztravel.com.tw/pkgfrn/introduction/FRN0000020974/20270106",
+      "scraped_at": "2026-12-26T00:47:28.704611+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "asiayo": {
+          "price": "7400",
+          "currency": "TWD",
+          "price_twd": "7400"
+        }
+      },
+      "price_twd": "6200",
+      "fx_rate": null,
+      "ship_name_raw": "探索星號",
+      "days": 3
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-08",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港",
+        "石垣島",
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 2,
+      "price": "9300",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/51223/?activityStartDate=2027-01-08",
+      "scraped_at": "2026-12-26T00:46:40.016291+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "eztravel": {
+          "price": "9300",
+          "currency": "TWD",
+          "price_twd": "9300"
+        }
+      },
+      "price_twd": "9300",
+      "fx_rate": null,
+      "ship_name_raw": "Star Navigater",
+      "days": 3
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-09",
+      "depart_port": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
+      "arrive_port": "Keelung",
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Naha",
+        "Ishigaki",
+        "Keelung (Taipei)"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 4,
+      "price": "468",
+      "currency": "USD",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14263113",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "468.29",
+          "currency": "USD",
+          "price_twd": "15468"
+        },
+        "asiayo": {
+          "price": "31400",
+          "currency": "TWD",
+          "price_twd": "31400"
+        },
+        "msc": {
+          "price": "476",
+          "currency": "USD",
+          "price_twd": "15723"
+        }
+      },
+      "price_twd": "15459",
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 5
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-10",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港",
+        "宮古島",
+        "沖繩・那霸",
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 3,
+      "price": "9300",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/142289/?activityStartDate=2027-01-10",
+      "scraped_at": "2026-12-26T00:46:42.121817+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "eztravel": {
+          "price": "9300",
+          "currency": "TWD",
+          "price_twd": "9300"
+        }
+      },
+      "price_twd": "9300",
+      "fx_rate": null,
+      "ship_name_raw": "Star Navigater",
+      "days": 4
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-10",
+      "depart_port": "Yokohama",
+      "depart_port_raw": "東京（東京/橫濱）",
+      "arrive_port": "橫濱(神奈川)",
+      "ports_of_call": [
+        "橫濱(神奈川)",
+        "鞆之浦(廣島)",
+        "新宮(和歌山)",
+        "橫濱(神奈川)"
+      ],
+      "ship_name": "海洋櫻花號",
+      "cruise_line": "Mitsui Ocean Cruises",
+      "nights": 4,
+      "price": "69400",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/145213/?activityStartDate=2027-01-10",
+      "scraped_at": "2026-12-26T00:46:59.840013+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": "69400",
+      "fx_rate": null,
+      "ship_name_raw": "海洋櫻花號",
+      "days": 5
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-11",
+      "depart_port": "Yokohama",
+      "depart_port_raw": "東京（東京/橫濱）",
+      "arrive_port": "中國香港",
+      "ports_of_call": [
+        "日本東京（橫濱）",
+        "日本京都（大阪）",
+        "日本宮崎（油津）",
+        "日本鹿兒島",
+        "台北（基隆），台灣",
+        "中國香港"
+      ],
+      "ship_name": "Spectrum of the Seas",
+      "cruise_line": "Royal Caribbean International",
+      "nights": 8,
+      "price": "20644",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/144101/?activityStartDate=2027-01-11",
+      "scraped_at": "2026-12-26T00:46:59.840013+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "icruise": {
+          "price": "1087",
+          "currency": "USD",
+          "price_twd": "35905"
+        },
+        "expedia": {
+          "price": "1087.0",
+          "currency": "USD",
+          "price_twd": "35905"
+        }
+      },
+      "price_twd": "20644",
+      "fx_rate": null,
+      "ship_name_raw": "Spectrum Of The Seas 海洋光譜號",
+      "days": 9
+    },
+    {
+      "source": "eztravel",
+      "sail_date": "2027-01-13",
+      "depart_port": "Keelung",
+      "depart_port_raw": "基隆港出發",
+      "arrive_port": "Keelung",
+      "ports_of_call": [
+        "那霸"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 2,
+      "price": "6200",
+      "currency": "TWD",
+      "price_note": "雙人房成人（每人）",
+      "detail_url": "https://vacation.eztravel.com.tw/pkgfrn/introduction/FRN0000020974/20270113",
+      "scraped_at": "2026-12-26T00:47:28.704611+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "asiayo": {
+          "price": "7400",
+          "currency": "TWD",
+          "price_twd": "7400"
+        }
+      },
+      "price_twd": "6200",
+      "fx_rate": null,
+      "ship_name_raw": "探索星號",
+      "days": 3
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-13",
+      "depart_port": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
+      "arrive_port": "Tokyo",
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Tokyo"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 4,
+      "price": "301",
+      "currency": "USD",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14334967",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "301.0",
+          "currency": "USD",
+          "price_twd": "9942"
+        },
+        "asiayo": {
+          "price": "10625",
+          "currency": "TWD",
+          "price_twd": "10625"
+        },
+        "msc": {
+          "price": "331",
+          "currency": "USD",
+          "price_twd": "10933"
+        }
+      },
+      "price_twd": "9942",
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 5
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-13",
+      "depart_port": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
+      "arrive_port": "Shanghai",
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Tokyo",
+        "Shanghai"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 7,
+      "price": "616",
+      "currency": "USD",
+      "price_note": "每人最低價（Oceanview）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14265725",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "616.0",
+          "currency": "USD",
+          "price_twd": "20347"
+        },
+        "msc": {
+          "price": "646",
+          "currency": "USD",
+          "price_twd": "21338"
+        }
+      },
+      "price_twd": "20347",
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 8
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-14",
+      "depart_port": "Yokohama",
+      "depart_port_raw": "東京（東京/橫濱）",
+      "arrive_port": "橫濱(神奈川)",
+      "ports_of_call": [
+        "橫濱(神奈川)"
+      ],
+      "ship_name": "海洋櫻花號",
+      "cruise_line": "Mitsui Ocean Cruises",
+      "nights": 2,
+      "price": "34700",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/145217/?activityStartDate=2027-01-14",
+      "scraped_at": "2026-12-26T00:46:59.840013+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": "34700",
+      "fx_rate": null,
+      "ship_name_raw": "海洋櫻花號",
+      "days": 3
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-15",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港",
+        "石垣島",
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 2,
+      "price": "9300",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/51223/?activityStartDate=2027-01-15",
+      "scraped_at": "2026-12-26T00:46:44.273627+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "eztravel": {
+          "price": "9300",
+          "currency": "TWD",
+          "price_twd": "9300"
+        }
+      },
+      "price_twd": "9300",
+      "fx_rate": null,
+      "ship_name_raw": "Star Navigater",
+      "days": 3
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-16",
+      "depart_port": "Yokohama",
+      "depart_port_raw": "東京（東京/橫濱）",
+      "arrive_port": "名古屋(愛知)",
+      "ports_of_call": [
+        "橫濱(神奈川)",
+        "名古屋(愛知)"
+      ],
+      "ship_name": "海洋櫻花號",
+      "cruise_line": "Mitsui Ocean Cruises",
+      "nights": 1,
+      "price": "14200",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/145219/?activityStartDate=2027-01-16",
+      "scraped_at": "2026-12-26T00:47:02.035264+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": "14200",
+      "fx_rate": null,
+      "ship_name_raw": "海洋櫻花號",
+      "days": 2
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-17",
+      "depart_port": "Tokyo",
+      "depart_port_raw": "Tokyo",
+      "arrive_port": "Shanghai",
+      "ports_of_call": [
+        "Tokyo",
+        "Shanghai"
+      ],
+      "ship_name": "MSC Bellissima",
+      "cruise_line": "MSC Cruises",
+      "nights": 3,
+      "price": "145",
+      "currency": "USD",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14257013",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "145.35",
+          "currency": "USD",
+          "price_twd": "4801"
+        },
+        "asiayo": {
+          "price": "9030",
+          "currency": "TWD",
+          "price_twd": "9030"
+        },
+        "msc": {
+          "price": "151",
+          "currency": "USD",
+          "price_twd": "4988"
+        }
+      },
+      "price_twd": "4790",
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 4
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-17",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港",
+        "宮古島",
+        "沖繩・那霸",
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 3,
+      "price": "9300",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/142289/?activityStartDate=2027-01-17",
+      "scraped_at": "2026-12-26T00:46:44.273627+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "eztravel": {
+          "price": "9300",
+          "currency": "TWD",
+          "price_twd": "9300"
+        }
+      },
+      "price_twd": "9300",
+      "fx_rate": null,
+      "ship_name_raw": "Star Navigater",
+      "days": 4
+    },
+    {
+      "source": "eztravel",
+      "sail_date": "2027-01-20",
+      "depart_port": "Keelung",
+      "depart_port_raw": "基隆港出發",
+      "arrive_port": "Keelung",
+      "ports_of_call": [
+        "那霸"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 2,
+      "price": "7600",
+      "currency": "TWD",
+      "price_note": "雙人房成人（每人）",
+      "detail_url": "https://vacation.eztravel.com.tw/pkgfrn/introduction/FRN0000020974/20270120",
+      "scraped_at": "2026-12-26T00:47:28.704611+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "asiayo": {
+          "price": "9200",
+          "currency": "TWD",
+          "price_twd": "9200"
+        }
+      },
+      "price_twd": "7600",
+      "fx_rate": null,
+      "ship_name_raw": "探索星號",
+      "days": 3
+    },
+    {
+      "source": "asiayo",
+      "sail_date": "2027-01-22",
+      "depart_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
+      "ports_of_call": [
+        "基隆港"
+      ],
+      "ship_name": "Star Voyager",
+      "cruise_line": "Star Cruises",
+      "nights": 2,
+      "price": "7700",
+      "currency": "TWD",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/54113/?activityStartDate=2027-01-22",
+      "scraped_at": "2026-12-26T00:46:46.405783+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "eztravel": {
+          "price": "7700",
+          "currency": "TWD",
+          "price_twd": "7700"
+        }
+      },
+      "price_twd": "7700",
+      "fx_rate": null,
+      "ship_name_raw": "Star Navigater",
+      "days": 3
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-23",
+      "depart_port": "Tokyo",
+      "depart_port_raw": "Tokyo",
+      "arrive_port": "Singapore",
+      "ports_of_call": [
+        "Tokyo",
+        "Kagoshima",
+        "Okinawa",
+        "Kaohsiung",
+        "Hong Kong",
+        "Chan May",
+        "Phu My",
+        "Singapore"
+      ],
+      "ship_name": "Sapphire Princess",
+      "cruise_line": "Princess Cruises",
+      "nights": 14,
+      "price": "2550",
+      "currency": "USD",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14197408",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {
+        "expedia": {
+          "price": "2550.0",
+          "currency": "USD",
+          "price_twd": "84230"
+        }
+      },
+      "price_twd": "84230",
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 15
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-23",
+      "depart_port": "Tokyo",
+      "depart_port_raw": "Tokyo",
+      "arrive_port": "Tokyo",
+      "ports_of_call": [
+        "Tokyo",
+        "Kagoshima",
+        "Okinawa",
+        "Kaohsiung",
+        "Hong Kong",
+        "Chan May",
+        "Phu My",
+        "Singapore",
+        "Koh Samui",
+        "Bangkok (Laem Chabang)",
+        "Sihanoukville",
+        "Phu My",
+        "Langkawi Island",
+        "Phuket",
+        "Penang",
+        "Kuala Lumpur (Port Kelang)",
+        "Singapore",
+        "Cai Lan",
+        "Hong Kong",
+        "Keelung (Taipei)",
+        "Ishigaki",
+        "Nagasaki",
+        "Tokyo"
+      ],
+      "ship_name": "Sapphire Princess",
+      "cruise_line": "Princess Cruises",
+      "nights": 42,
+      "price": null,
+      "currency": "USD",
+      "price_note": "每人最低價（Oceanview）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14383154",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": null,
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 43
+    },
+    {
+      "source": "icruise",
+      "sail_date": "2027-01-23",
+      "depart_port": "Tokyo",
+      "depart_port_raw": "Tokyo",
+      "arrive_port": "Singapore",
+      "ports_of_call": [
+        "Tokyo",
+        "Kagoshima",
+        "Okinawa",
+        "Kaohsiung",
+        "Hong Kong",
+        "Chan May",
+        "Phu My",
+        "Singapore",
+        "Koh Samui",
+        "Bangkok (Laem Chabang)",
+        "Sihanoukville",
+        "Phu My",
+        "Langkawi Island",
+        "Phuket",
+        "Penang",
+        "Kuala Lumpur (Port Kelang)",
+        "Singapore"
+      ],
+      "ship_name": "Sapphire Princess",
+      "cruise_line": "Princess Cruises",
+      "nights": 28,
+      "price": null,
+      "currency": "USD",
+      "price_note": "每人最低價（Balcony）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14365663",
+      "scraped_at": "2026-12-26T00:44:42.118803+00:00",
+      "stale_since": null,
+      "other_sources": {},
+      "price_twd": null,
+      "fx_rate": "33.031364",
+      "ship_name_raw": "",
+      "days": 29
+    }
+  ]
+}
