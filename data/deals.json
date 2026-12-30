@@ -1,62 +1,62 @@
 {
-  "generated_at": "2026-12-29T03:22:54.532836+00:00",
+  "generated_at": "2026-12-30T01:47:02.758088+00:00",
   "run_report": {
-    "generated_at": "2026-12-29T03:22:54.532836+00:00",
+    "generated_at": "2026-12-30T01:47:02.758088+00:00",
     "sources": [
       {
         "source": "icruise",
         "ok": true,
         "count": 19,
-        "duration_s": 29.06,
+        "duration_s": 14.38,
         "error": null
       },
       {
         "source": "expedia",
         "ok": true,
         "count": 7,
-        "duration_s": 9.41,
+        "duration_s": 12.05,
         "error": null
       },
       {
         "source": "cruisedirect",
-        "ok": false,
-        "count": 0,
-        "duration_s": 98.8,
-        "error": "ParseError: Keelung: 頁面裡找不到 article.node--type-sailing（頁面宣稱 未知 筆）——cruisedirect 版面可能已改版（現場已存到 /home/runner/work/cruise-deals/cruise-deals/debug/cruisedirect_Keelung.html）；Tokyo: 頁面裡找不到 article.node--type-sailing（頁面宣稱 未知 筆）——cruisedirect 版面可能已改版（現場已存到 /home/runner/work/cruise-deals/cruise-deals/debug/cruisedirect_Tokyo.html）；Yokohama: 頁面裡找不到 article.node--type-sailing（頁面宣稱 未知 筆）——cruisedirect 版面可能已改版（現場已存到 /home/runner/work/cruise-deals/cruise-deals/debug/cruisedirect_Yokohama.html）"
+        "ok": true,
+        "count": 6,
+        "duration_s": 68.68,
+        "error": null
       },
       {
         "source": "asiayo",
         "ok": true,
         "count": 14,
-        "duration_s": 35.02,
+        "duration_s": 33.42,
         "error": null
       },
       {
         "source": "bwt",
         "ok": true,
         "count": 0,
-        "duration_s": 1.34,
+        "duration_s": 1.25,
         "error": null
       },
       {
         "source": "lion",
         "ok": false,
         "count": 0,
-        "duration_s": 0.36,
+        "duration_s": 0.34,
         "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://travel.liontravel.com/search/grouplistinfojson'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
       },
       {
         "source": "eztravel",
         "ok": true,
-        "count": 7,
-        "duration_s": 33.99,
+        "count": 6,
+        "duration_s": 31.13,
         "error": null
       },
       {
         "source": "msc",
         "ok": true,
-        "count": 4,
-        "duration_s": 15.21,
+        "count": 5,
+        "duration_s": 14.72,
         "error": null
       }
     ],
@@ -65,8 +65,8 @@
     ]
   },
   "fx": {
-    "usd_twd": "33.112244",
-    "as_of": "2026-12-29",
+    "usd_twd": "33.052409",
+    "as_of": "2026-12-30",
     "source": "open.er-api.com",
     "stale": false
   },
@@ -90,11 +90,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14386525",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 4
     },
@@ -117,12 +117,12 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/54114/?activityStartDate=2027-01-03",
-      "scraped_at": "2026-12-29T03:21:31.669834+00:00",
+      "scraped_at": "2026-12-30T01:45:43.038418+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": "13800",
       "fx_rate": null,
-      "ship_name_raw": "Star Navigater",
+      "ship_name_raw": "Star Navigator",
       "days": 4
     },
     {
@@ -144,11 +144,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14387176",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 4
     },
@@ -172,22 +172,27 @@
       "currency": "USD",
       "price_note": "每人最低價（Interior）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14392908",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
           "price": "447.29",
           "currency": "USD",
-          "price_twd": "14811"
+          "price_twd": "14784"
+        },
+        "cruisedirect": {
+          "price": "447",
+          "currency": "USD",
+          "price_twd": "14774"
         },
         "msc": {
           "price": "455",
           "currency": "USD",
-          "price_twd": "15066"
+          "price_twd": "15039"
         }
       },
-      "price_twd": "14801",
-      "fx_rate": "33.112244",
+      "price_twd": "14774",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 5
     },
@@ -205,16 +210,16 @@
       "ship_name": "Star Voyager",
       "cruise_line": "Star Cruises",
       "nights": 2,
-      "price": "9100",
+      "price": "23700",
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/51224/?activityStartDate=2027-01-06",
-      "scraped_at": "2026-12-29T03:21:31.669834+00:00",
+      "scraped_at": "2026-12-30T01:45:44.972750+00:00",
       "stale_since": null,
       "other_sources": {},
-      "price_twd": "9100",
+      "price_twd": "23700",
       "fx_rate": null,
-      "ship_name_raw": "Star Navigater",
+      "ship_name_raw": "Star Navigator",
       "days": 3
     },
     {
@@ -235,42 +240,38 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14386470",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 3
     },
     {
-      "source": "eztravel",
+      "source": "asiayo",
       "sail_date": "2027-01-08",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆港出發",
-      "arrive_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
       "ports_of_call": [
-        "石垣島"
+        "基隆港",
+        "石垣島",
+        "基隆港"
       ],
       "ship_name": "Star Voyager",
       "cruise_line": "Star Cruises",
       "nights": 2,
-      "price": "7300",
+      "price": "9300",
       "currency": "TWD",
-      "price_note": "列表最低價（每人，可能為 3／4 人房）",
-      "detail_url": "https://vacation.eztravel.com.tw/pkgfrn/introduction/FRN0000020975/20270108",
-      "scraped_at": "2026-12-29T03:22:22.317924+00:00",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/51223/?activityStartDate=2027-01-08",
+      "scraped_at": "2026-12-30T01:45:44.972750+00:00",
       "stale_since": null,
-      "other_sources": {
-        "asiayo": {
-          "price": "9300",
-          "currency": "TWD",
-          "price_twd": "9300"
-        }
-      },
-      "price_twd": "7300",
+      "other_sources": {},
+      "price_twd": "9300",
       "fx_rate": null,
-      "ship_name_raw": "探索星號",
+      "ship_name_raw": "Star Navigator",
       "days": 3
     },
     {
@@ -291,11 +292,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14387162",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 3
     },
@@ -319,17 +320,22 @@
       "currency": "USD",
       "price_note": "每人最低價（Interior）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14394707",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
           "price": "468.29",
           "currency": "USD",
-          "price_twd": "15506"
+          "price_twd": "15478"
+        },
+        "msc": {
+          "price": "476",
+          "currency": "USD",
+          "price_twd": "15733"
         }
       },
-      "price_twd": "15497",
-      "fx_rate": "33.112244",
+      "price_twd": "15469",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 5
     },
@@ -352,7 +358,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/142289/?activityStartDate=2027-01-10",
-      "scraped_at": "2026-12-29T03:21:33.609486+00:00",
+      "scraped_at": "2026-12-30T01:45:47.290749+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -363,7 +369,7 @@
       },
       "price_twd": "9300",
       "fx_rate": null,
-      "ship_name_raw": "Star Navigater",
+      "ship_name_raw": "Star Navigator",
       "days": 4
     },
     {
@@ -385,11 +391,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14387168",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 4
     },
@@ -414,18 +420,23 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/144101/?activityStartDate=2027-01-11",
-      "scraped_at": "2026-12-29T03:21:50.520866+00:00",
+      "scraped_at": "2026-12-30T01:46:02.987428+00:00",
       "stale_since": null,
       "other_sources": {
         "icruise": {
-          "price": "1087",
+          "price": "1175",
           "currency": "USD",
-          "price_twd": "35993"
+          "price_twd": "38837"
         },
         "expedia": {
-          "price": "1087.0",
+          "price": "1174.5",
           "currency": "USD",
-          "price_twd": "35993"
+          "price_twd": "38820"
+        },
+        "cruisedirect": {
+          "price": "1175",
+          "currency": "USD",
+          "price_twd": "38837"
         }
       },
       "price_twd": "20644",
@@ -449,7 +460,7 @@
       "currency": "TWD",
       "price_note": "雙人房成人（每人）",
       "detail_url": "https://vacation.eztravel.com.tw/pkgfrn/introduction/FRN0000020974/20270113",
-      "scraped_at": "2026-12-29T03:22:22.317924+00:00",
+      "scraped_at": "2026-12-30T01:46:33.792457+00:00",
       "stale_since": null,
       "other_sources": {
         "asiayo": {
@@ -464,26 +475,35 @@
       "days": 3
     },
     {
-      "source": "expedia",
+      "source": "icruise",
       "sail_date": "2027-01-13",
       "depart_port": "Keelung",
-      "depart_port_raw": "Keelung",
+      "depart_port_raw": "Keelung (Taipei)",
       "arrive_port": "Tokyo",
-      "ports_of_call": [],
+      "ports_of_call": [
+        "Keelung (Taipei)",
+        "Miyako",
+        "Tokyo"
+      ],
       "ship_name": "MSC Bellissima",
       "cruise_line": "MSC Cruises",
       "nights": 4,
-      "price": "301.0",
+      "price": "281",
       "currency": "USD",
-      "price_note": "各房型最低價（每人）",
-      "detail_url": "https://bookus.expediacruises.com/swift/cruise/package/1676793?siid=1095905&lang=1",
-      "scraped_at": "2026-12-29T03:19:49.791804+00:00",
+      "price_note": "每人最低價（Interior）",
+      "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14393765",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {
-        "icruise": {
-          "price": "341",
+        "expedia": {
+          "price": "281.0",
           "currency": "USD",
-          "price_twd": "11291"
+          "price_twd": "9288"
+        },
+        "cruisedirect": {
+          "price": "301",
+          "currency": "USD",
+          "price_twd": "9949"
         },
         "asiayo": {
           "price": "10625",
@@ -491,13 +511,13 @@
           "price_twd": "10625"
         },
         "msc": {
-          "price": "371",
+          "price": "291",
           "currency": "USD",
-          "price_twd": "12285"
+          "price_twd": "9618"
         }
       },
-      "price_twd": "9967",
-      "fx_rate": "33.112244",
+      "price_twd": "9288",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 5
     },
@@ -516,26 +536,31 @@
       "ship_name": "MSC Bellissima",
       "cruise_line": "MSC Cruises",
       "nights": 7,
-      "price": "646",
+      "price": "626",
       "currency": "USD",
       "price_note": "每人最低價（Oceanview）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14392428",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
-          "price": "646.0",
+          "price": "626.0",
           "currency": "USD",
-          "price_twd": "21391"
+          "price_twd": "20691"
+        },
+        "cruisedirect": {
+          "price": "646",
+          "currency": "USD",
+          "price_twd": "21352"
         },
         "msc": {
-          "price": "676",
+          "price": "636",
           "currency": "USD",
-          "price_twd": "22384"
+          "price_twd": "21021"
         }
       },
-      "price_twd": "21391",
-      "fx_rate": "33.112244",
+      "price_twd": "20691",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 8
     },
@@ -557,11 +582,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14386827",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 3
     },
@@ -581,7 +606,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/145217/?activityStartDate=2027-01-14",
-      "scraped_at": "2026-12-29T03:21:53.390649+00:00",
+      "scraped_at": "2026-12-30T01:46:05.146206+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": "34700",
@@ -590,33 +615,35 @@
       "days": 3
     },
     {
-      "source": "eztravel",
+      "source": "asiayo",
       "sail_date": "2027-01-15",
       "depart_port": "Keelung",
-      "depart_port_raw": "基隆港出發",
-      "arrive_port": "Keelung",
+      "depart_port_raw": "台北（基隆）",
+      "arrive_port": "基隆港",
       "ports_of_call": [
-        "石垣島"
+        "基隆港",
+        "石垣島",
+        "基隆港"
       ],
       "ship_name": "Star Voyager",
       "cruise_line": "Star Cruises",
       "nights": 2,
-      "price": "7300",
+      "price": "9300",
       "currency": "TWD",
-      "price_note": "列表最低價（每人，可能為 3／4 人房）",
-      "detail_url": "https://vacation.eztravel.com.tw/pkgfrn/introduction/FRN0000020975/20270115",
-      "scraped_at": "2026-12-29T03:22:22.317924+00:00",
+      "price_note": "行程總價（每人，2 人一室起）",
+      "detail_url": "https://asiayo.com/zh-tw/cruise/item/51223/?activityStartDate=2027-01-15",
+      "scraped_at": "2026-12-30T01:45:49.177147+00:00",
       "stale_since": null,
       "other_sources": {
-        "asiayo": {
+        "eztravel": {
           "price": "9300",
           "currency": "TWD",
           "price_twd": "9300"
         }
       },
-      "price_twd": "7300",
+      "price_twd": "9300",
       "fx_rate": null,
-      "ship_name_raw": "探索星號",
+      "ship_name_raw": "Star Navigator",
       "days": 3
     },
     {
@@ -637,11 +664,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14386680",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 3
     },
@@ -662,7 +689,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/145219/?activityStartDate=2027-01-16",
-      "scraped_at": "2026-12-29T03:21:53.390649+00:00",
+      "scraped_at": "2026-12-30T01:46:05.146206+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": "14200",
@@ -687,13 +714,18 @@
       "currency": "USD",
       "price_note": "每人最低價（Interior）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14391200",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
           "price": "145.35",
           "currency": "USD",
-          "price_twd": "4813"
+          "price_twd": "4804"
+        },
+        "cruisedirect": {
+          "price": "145",
+          "currency": "USD",
+          "price_twd": "4793"
         },
         "asiayo": {
           "price": "9030",
@@ -703,11 +735,11 @@
         "msc": {
           "price": "151",
           "currency": "USD",
-          "price_twd": "5000"
+          "price_twd": "4991"
         }
       },
-      "price_twd": "4801",
-      "fx_rate": "33.112244",
+      "price_twd": "4793",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 4
     },
@@ -730,7 +762,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/142289/?activityStartDate=2027-01-17",
-      "scraped_at": "2026-12-29T03:21:35.547040+00:00",
+      "scraped_at": "2026-12-30T01:45:49.177147+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -741,7 +773,7 @@
       },
       "price_twd": "9300",
       "fx_rate": null,
-      "ship_name_raw": "Star Navigater",
+      "ship_name_raw": "Star Navigator",
       "days": 4
     },
     {
@@ -763,11 +795,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14386811",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 4
     },
@@ -787,7 +819,7 @@
       "currency": "TWD",
       "price_note": "雙人房成人（每人）",
       "detail_url": "https://vacation.eztravel.com.tw/pkgfrn/introduction/FRN0000020974/20270120",
-      "scraped_at": "2026-12-29T03:22:22.317924+00:00",
+      "scraped_at": "2026-12-30T01:46:33.792457+00:00",
       "stale_since": null,
       "other_sources": {
         "asiayo": {
@@ -819,11 +851,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14386954",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 3
     },
@@ -843,7 +875,7 @@
       "currency": "TWD",
       "price_note": "行程總價（每人，2 人一室起）",
       "detail_url": "https://asiayo.com/zh-tw/cruise/item/54113/?activityStartDate=2027-01-22",
-      "scraped_at": "2026-12-29T03:21:37.450056+00:00",
+      "scraped_at": "2026-12-30T01:45:51.071735+00:00",
       "stale_since": null,
       "other_sources": {
         "eztravel": {
@@ -854,7 +886,7 @@
       },
       "price_twd": "7700",
       "fx_rate": null,
-      "ship_name_raw": "Star Navigater",
+      "ship_name_raw": "Star Navigator",
       "days": 3
     },
     {
@@ -875,11 +907,11 @@
       "currency": "USD",
       "price_note": "每人最低價",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14387271",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 3
     },
@@ -906,17 +938,22 @@
       "currency": "USD",
       "price_note": "每人最低價（Interior）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14197408",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {
         "expedia": {
           "price": "2550.0",
           "currency": "USD",
-          "price_twd": "84436"
+          "price_twd": "84284"
+        },
+        "cruisedirect": {
+          "price": "2550",
+          "currency": "USD",
+          "price_twd": "84284"
         }
       },
-      "price_twd": "84436",
-      "fx_rate": "33.112244",
+      "price_twd": "84284",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 15
     },
@@ -950,13 +987,13 @@
       "nights": 28,
       "price": null,
       "currency": "USD",
-      "price_note": "每人最低價（Balcony）",
+      "price_note": "每人最低價（Oceanview）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14365663",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 29
     },
@@ -998,11 +1035,11 @@
       "currency": "USD",
       "price_note": "每人最低價（Oceanview）",
       "detail_url": "https://www.icruise.com/c/itinDetail.php?CruiseItineraryID=14383154",
-      "scraped_at": "2026-12-29T03:19:40.384866+00:00",
+      "scraped_at": "2026-12-30T01:44:21.175603+00:00",
       "stale_since": null,
       "other_sources": {},
       "price_twd": null,
-      "fx_rate": "33.112244",
+      "fx_rate": "33.052409",
       "ship_name_raw": "",
       "days": 43
     }
